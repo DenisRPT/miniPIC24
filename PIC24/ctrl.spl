@@ -1,0 +1,15 @@
+[Inputs]
+=OP[7:0]=
+[Outputs]
+RegDest
+RegWr
+ALUSrc
+MemWr
+Mem2Reg
+OV_CE
+C_CE
+N_CE
+Z_CE
+=ALUOP[2:0]=
+=Branch[2:0]=
+[BiDir]

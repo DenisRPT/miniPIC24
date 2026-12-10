@@ -28,17 +28,35 @@ use IEEE.STD_LOGIC_UNSIGNED.ALL;
 --use UNISIM.VComponents.all;
 
 entity PC_Update is
-    Port ( PC : in  STD_LOGIC_VECTOR (5 downto 0);
-           New_PC : out  STD_LOGIC_VECTOR (5 downto 0));
+    Port ( 
+			  PC : in  STD_LOGIC_VECTOR (5 downto 0);
+			  Offset : in STD_LOGIC_VECTOR (4 downto 0);
+			  Branch : in STD_LOGIC_VECTOR (2 downto 0);
+			  OV : in STD_LOGIC;
+			  C : in STD_LOGIC;
+			  N : in STD_LOGIC;
+			  Z : in STD_LOGIC;
+           New_PC : out  STD_LOGIC_VECTOR (5 downto 0)
+			  );
 end PC_Update;
 
 architecture Behavioral of PC_Update is
-
-   
-
+signal PC_seq : STD_LOGIC_VECTOR(5 downto 0);
+signal PC_branch : STD_LOGIC_VECTOR(5 downto 0);
+signal TakeBranch : STD_LOGIC;
 					
 begin
-New_PC <= PC+2;
+PC_seq <= PC+2;
+PC_branch <= PC + (Offset & '0');
+
+TakeBranch <= '1' when Branch = "001" else -- BRA Expr
+                  OV  when Branch = "010" else -- BRA OV, Expr
+                  C   when Branch = "011" else -- BRA C, Expr
+                  Z   when Branch = "100" else -- BRA Z, Expr
+                  N   when Branch = "101" else -- BRA N, Expr
+                  '0';
+						
+New_Pc <= PC_branch when TakeBranch = '1' else PC_seq;
   
 end Behavioral;
 

@@ -765,12 +765,15 @@ proc restore { { project_dir "" } } {
 
   set user_files { 
       "ALU.vhd" 
+      "DataMem.vhd" 
       "File_Regs.vhd" 
+      "MUX2V16.vhd" 
       "MUX2V4.vhd" 
       "PC_Update.vhd" 
       "PIC24.sch" 
       "ProgCnt.vhd" 
       "ROM32x24.vhd" 
+      "ctrl.vhd" 
       "tb_etapa1.tbw"}
 
   HandleException {
@@ -779,7 +782,9 @@ proc restore { { project_dir "" } } {
 
   set imported_files { 
       "ALU.sym" 
+      "DataMem.sym" 
       "File_Regs.sym" 
+      "MUX2V16.sym" 
       "MUX2V4.sym" 
       "PC_Update.sym" 
       "ProgCnt.sym" 

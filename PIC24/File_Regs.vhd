@@ -24,12 +24,12 @@ use IEEE.STD_LOGIC_UNSIGNED.ALL;
 
 entity File_Regs is
     Port (
-        Clk     : in  std_logic;
-        WrEn    : in  std_logic;
-        RdReg1  : in  std_logic_vector (3 downto 0);
-        RdReg2  : in  std_logic_vector (3 downto 0);
-        WrReg   : in  std_logic_vector (3 downto 0);
-        WrData  : in  std_logic_vector (15 downto 0);
+        Clk : in  std_logic;
+        WrEn : in  std_logic;
+        RdReg1 : in  std_logic_vector (3 downto 0);
+        RdReg2 : in  std_logic_vector (3 downto 0);
+        WrReg : in  std_logic_vector (3 downto 0);
+        WrData : in  std_logic_vector (15 downto 0);
         RdData1 : out std_logic_vector (15 downto 0);
         RdData2 : out std_logic_vector (15 downto 0)
     );
