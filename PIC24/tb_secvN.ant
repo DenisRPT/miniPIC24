@@ -1,0 +1,167 @@
+--------------------------------------------------------------------------------
+-- Copyright (c) 1995-2007 Xilinx, Inc.
+-- All Right Reserved.
+--------------------------------------------------------------------------------
+--   ____  ____ 
+--  /   /\/   / 
+-- /___/  \  /    Vendor: Xilinx 
+-- \   \   \/     Version : 9.2.04i
+--  \   \         Application : ISE
+--  /   /         Filename : tb_secvN.ant
+-- /___/   /\     Timestamp : Fri Dec 11 22:53:30 2026
+-- \   \  /  \ 
+--  \___\/\___\ 
+--
+--Command: 
+--Design Name: tb_secvN
+--Device: Xilinx
+--
+
+library UNISIM;
+use UNISIM.Vcomponents.ALL;
+library ieee;
+use ieee.std_logic_1164.ALL;
+use ieee.numeric_std.ALL;
+USE IEEE.STD_LOGIC_TEXTIO.ALL;
+USE IEEE.STD_LOGIC_ARITH.ALL;
+USE IEEE.STD_LOGIC_UNSIGNED.ALL;
+USE STD.TEXTIO.ALL;
+
+ENTITY tb_secvN IS
+END tb_secvN;
+
+ARCHITECTURE testbench_arch OF tb_secvN IS
+    FILE RESULTS: TEXT OPEN WRITE_MODE IS "C:\Users\Virtual\Desktop\pic24\PIC24\tb_secvN.ano";
+
+    COMPONENT PIC24
+        PORT (
+            CLK : In std_logic;
+            INW0 : In std_logic_vector (15 DownTo 0);
+            INW1 : In std_logic_vector (15 DownTo 0);
+            Instr : Out std_logic_vector (23 DownTo 0);
+            OUTW0 : Out std_logic_vector (15 DownTo 0);
+            PC_Out : Out std_logic_vector (5 DownTo 0)
+        );
+    END COMPONENT;
+
+    SIGNAL CLK : std_logic := '0';
+    SIGNAL INW0 : std_logic_vector (15 DownTo 0) := "0000000000000000";
+    SIGNAL INW1 : std_logic_vector (15 DownTo 0) := "0000000000000000";
+    SIGNAL Instr : std_logic_vector (23 DownTo 0) := "000000000000000000000000";
+    SIGNAL OUTW0 : std_logic_vector (15 DownTo 0) := "0000000000000000";
+    SIGNAL PC_Out : std_logic_vector (5 DownTo 0) := "000000";
+
+    SHARED VARIABLE TX_ERROR : INTEGER := 0;
+    SHARED VARIABLE TX_OUT : LINE;
+
+    constant PERIOD : time := 100 ns;
+    constant DUTY_CYCLE : real := 0.5;
+    constant OFFSET : time := 100 ns;
+
+    BEGIN
+        UUT : PIC24
+        PORT MAP (
+            CLK => CLK,
+            INW0 => INW0,
+            INW1 => INW1,
+            Instr => Instr,
+            OUTW0 => OUTW0,
+            PC_Out => PC_Out
+        );
+
+        PROCESS    -- clock process for CLK
+        BEGIN
+            WAIT for OFFSET;
+            CLOCK_LOOP : LOOP
+                CLK <= '0';
+                WAIT FOR (PERIOD - (PERIOD * DUTY_CYCLE));
+                CLK <= '1';
+                WAIT FOR (PERIOD * DUTY_CYCLE);
+            END LOOP CLOCK_LOOP;
+        END PROCESS;
+
+        PROCESS    -- Annotation process for CLK
+            VARIABLE TX_TIME : INTEGER := 0;
+
+            PROCEDURE ANNOTATE_Instr(
+                TX_TIME : INTEGER
+            ) IS
+                VARIABLE TX_STR : String(1 to 4096);
+                VARIABLE TX_LOC : LINE;
+            BEGIN
+                STD.TEXTIO.write(TX_LOC, string'("Annotate["));
+                STD.TEXTIO.write(TX_LOC, TX_TIME);
+                STD.TEXTIO.write(TX_LOC, string'(", Instr, "));
+                IEEE.STD_LOGIC_TEXTIO.write(TX_LOC, Instr);
+                STD.TEXTIO.write(TX_LOC, string'("]"));
+                TX_STR(TX_LOC.all'range) := TX_LOC.all;
+                STD.TEXTIO.writeline(RESULTS, TX_LOC);
+                STD.TEXTIO.Deallocate(TX_LOC);
+            END;
+            PROCEDURE ANNOTATE_OUTW0(
+                TX_TIME : INTEGER
+            ) IS
+                VARIABLE TX_STR : String(1 to 4096);
+                VARIABLE TX_LOC : LINE;
+            BEGIN
+                STD.TEXTIO.write(TX_LOC, string'("Annotate["));
+                STD.TEXTIO.write(TX_LOC, TX_TIME);
+                STD.TEXTIO.write(TX_LOC, string'(", OUTW0, "));
+                IEEE.STD_LOGIC_TEXTIO.write(TX_LOC, OUTW0);
+                STD.TEXTIO.write(TX_LOC, string'("]"));
+                TX_STR(TX_LOC.all'range) := TX_LOC.all;
+                STD.TEXTIO.writeline(RESULTS, TX_LOC);
+                STD.TEXTIO.Deallocate(TX_LOC);
+            END;
+            PROCEDURE ANNOTATE_PC_Out(
+                TX_TIME : INTEGER
+            ) IS
+                VARIABLE TX_STR : String(1 to 4096);
+                VARIABLE TX_LOC : LINE;
+            BEGIN
+                STD.TEXTIO.write(TX_LOC, string'("Annotate["));
+                STD.TEXTIO.write(TX_LOC, TX_TIME);
+                STD.TEXTIO.write(TX_LOC, string'(", PC_Out, "));
+                IEEE.STD_LOGIC_TEXTIO.write(TX_LOC, PC_Out);
+                STD.TEXTIO.write(TX_LOC, string'("]"));
+                TX_STR(TX_LOC.all'range) := TX_LOC.all;
+                STD.TEXTIO.writeline(RESULTS, TX_LOC);
+                STD.TEXTIO.Deallocate(TX_LOC);
+            END;
+        BEGIN
+            WAIT for 1 fs;
+            ANNOTATE_Instr(0);
+            ANNOTATE_OUTW0(0);
+            ANNOTATE_PC_Out(0);
+            WAIT for OFFSET;
+            TX_TIME := TX_TIME + 100;
+            ANNO_LOOP : LOOP
+                --Rising Edge
+                WAIT for 65 ns;
+                TX_TIME := TX_TIME + 65;
+                ANNOTATE_Instr(TX_TIME);
+                ANNOTATE_OUTW0(TX_TIME);
+                ANNOTATE_PC_Out(TX_TIME);
+                WAIT for 35 ns;
+                TX_TIME := TX_TIME + 35;
+            END LOOP ANNO_LOOP;
+        END PROCESS;
+
+        PROCESS
+            BEGIN
+                -- -------------  Current Time:  100ns
+                WAIT FOR 100 ns;
+                INW0 <= "0111111111111111";
+                INW1 <= "0000000000000001";
+                -- -------------------------------------
+                WAIT FOR 2500 ns;
+
+                STD.TEXTIO.write(TX_OUT, string'("Total[]"));
+                STD.TEXTIO.writeline(RESULTS, TX_OUT);
+                ASSERT (FALSE) REPORT
+                    "Success! Simulation for annotation completed"
+                    SEVERITY FAILURE;
+            END PROCESS;
+
+    END testbench_arch;
+

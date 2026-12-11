@@ -1,0 +1,4 @@
+bit 3 - N
+bit 2 - OV
+bit 1 - Z
+bit 0 - C
