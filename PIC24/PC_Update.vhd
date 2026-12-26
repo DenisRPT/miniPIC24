@@ -47,7 +47,7 @@ signal TakeBranch : STD_LOGIC;
 					
 begin
 PC_seq <= PC+2;
-PC_branch <= PC + (Offset & '0');
+PC_branch <= PC_seq + (Offset & '0');
 
 TakeBranch <= '1' when Branch = "001" else -- BRA Expr
                   OV  when Branch = "010" else -- BRA OV, Expr

@@ -15,13 +15,10 @@ BEGIN SCHEMATIC
         SIGNAL Instr(10:7)
         SIGNAL XLXN_11(3:0)
         SIGNAL XLXN_24(5:0)
-        SIGNAL XLXN_36(4:0)
-        SIGNAL XLXN_37(4:0)
         SIGNAL Instr(23:16)
         SIGNAL Instr(15:12)
         SIGNAL Instr(8:4)
         SIGNAL Instr(4:0)
-        SIGNAL XLXN_44(4:0)
         SIGNAL XLXN_45
         SIGNAL XLXN_47
         SIGNAL XLXN_48
@@ -35,7 +32,6 @@ BEGIN SCHEMATIC
         SIGNAL XLXN_56
         SIGNAL XLXN_57(15:0)
         SIGNAL XLXN_58(15:0)
-        SIGNAL XLXN_59(15:0)
         SIGNAL XLXN_61(15:0)
         SIGNAL XLXN_62(15:0)
         SIGNAL XLXN_63(15:0)

@@ -1,0 +1,55 @@
+.include "p24FJ128GA010.inc"
+.global __reset
+.text
+
+__reset:
+LOOP:
+    mov 0x1020, w1 ; INW0 = 0x7FFF
+    mov 0x1022, w2 ; INW1 = 0x0001
+    add w2, w2, w3 ; w3 = 0x0002 -> OV=0, C=0, N=0, Z=0
+
+    ;toate flagurile sunt 0, nu se executa nicuun salt
+    bra OV, ERR  ; OV=0 -> nu sare
+    bra C, ERR   ; C=0  -> nu sare
+    bra Z, ERR   ; Z=0  -> nu sare
+    bra N, ERR   ; N=0  -> nu sare
+    mov w2, 0x1024 ; OUTW0 = 0x0001 (confirmare ca nu sare)
+
+    ;test BRA OV (OV=1, C=0, N=1, Z=0)
+    add w1, w2, w4 ; w4 = 0x8000 -> OV=1, C=0, N=1, Z=0
+    bra C, ERR  ; C=0  -> nu sare
+    bra Z, ERR  ; Z=0  -> nu sare
+    bra OV, OK_OV ; OV=1 -> sare
+    bra ERR
+OK_OV:
+    mov w4, 0x1024 ; OUTW0 = 0x8000 (confirmare BRA OV)
+
+    ;test BRA N (OV=0, C=0, N=1, Z=0)
+    sub w2, w3, w5 ; w5 = 0xFFFF -> OV=0, C=0, N=1, Z=0
+    bra OV, ERR  ; OV=0 -> nu sare
+    bra N, OK_N  ; N=1  -> sare
+    bra ERR
+OK_N:
+    mov w3, 0x1024 ; OUTW0 = 0x0002 (confirmare BRA N)
+
+    ;test BRA Z (OV=0, C=0, N=0, Z=1)
+    and w2, w3, w6 ; w6 = 0x0000 -> OV=0, C=0, N=0, Z=1
+    bra Z, OK_Z ; Z=1  -> sare
+    bra ERR
+OK_Z:
+    mov w6, 0x1024 ; OUTW0 = 0x0000 (confirmare BRA Z)
+
+    ;test BRA C (OV=0, C=1, N=0, Z=0)
+    sub w3, w2, w7 ; w7 = 0x0001 -> OV=0, C=1, N=0, Z=0
+    bra C, OK_C  ; C=1  -> sare
+    bra ERR
+OK_C:
+    mov w1, 0x1024 ; OUTW0 = 0x7FFF (confirmare BRA C)
+    bra LOOP
+
+ERR:
+    setm w8 ; w8 = 0xFFFF
+    mov w8, 0x1024 ; OUTW0 = 0xFFFF
+    bra ERR ; blocare
+
+.end

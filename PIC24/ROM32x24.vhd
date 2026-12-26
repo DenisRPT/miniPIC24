@@ -35,39 +35,47 @@ end ROM32x24;
 architecture Behavioral of ROM32x24 is
 type tROM is array ( 0 to 31)of std_logic_vector (23 downto 0);
     constant ROM : tRom := (
-        x"808101", -- 0  (PC=00): mov 0x1020, w1
-        x"808112", -- 1  (PC=02): mov 0x1022, w2
-        x"408182", -- 2  (PC=04): add w1, w2, w3
-        x"410402", -- 3  (PC=06): add w2, w2, w8
-        x"418203", -- 4  (PC=08): add w3, w3, w4
-        x"418402", -- 5  (PC=0A): add w3, w2, w8
-        x"510283", -- 6  (PC=0C): sub w2, w3, w5
-        x"508402", -- 7  (PC=0E): sub w1, w2, w8
-        x"528381", -- 8  (PC=10): sub w5, w1, w7
-        x"608282", -- 9  (PC=12): and w1, w2, w5
-        x"708302", -- 10 (PC=14): ior w1, w2, w6
-        x"888121", -- 11 (PC=16): mov w1, 0x1024
-        x"888122", -- 12 (PC=18): mov w2, 0x1024
-        x"888123", -- 13 (PC=1A): mov w3, 0x1024
-        x"888124", -- 14 (PC=1C): mov w4, 0x1024
-        x"888125", -- 15 (PC=1E): mov w5, 0x1024
-        x"37FFEF", -- 16 (PC=20): bra LOOP
-        x"000000", -- 17
-        x"000000", -- 18
-        x"000000", -- 19
-        x"000000", -- 20
-        x"000000", -- 21
-        x"000000", -- 22
-        x"000000", -- 23
-        x"000000", -- 24
-        x"000000", -- 25
-        x"000000", -- 26
-        x"000000", -- 27
-        x"000000", -- 28
-        x"000000", -- 29
-        x"000000", -- 30
-        x"000000"  -- 31
+        x"808101", -- 0  (PC=00): mov 0x1020, w1 (INW0)
+        x"808112", -- 1  (PC=02): mov 0x1022, w2 (INW1)
+		  -- flaguri 0 , fara salt
+        x"410182", -- 2  (PC=04): add w2, w2, w3
+        x"300018", -- 3  (PC=06): bra OV, ERR
+        x"310017", -- 4  (PC=08): bra C, ERR
+        x"320016", -- 5  (PC=0A): bra Z, ERR
+        x"330015", -- 6  (PC=0C): bra N, ERR
+        x"888122", -- 7  (PC=0E): mov w2, 0x1024
+		  --salt pentru BRA OV
+        x"408202", -- 8  (PC=10): add w1, w2, w4
+        x"310012", -- 9  (PC=12): bra C, ERR
+        x"320011", -- 10 (PC=14): bra Z, ERR
+        x"300001", -- 11 (PC=16): bra OV, OK_OV
+        x"37000F", -- 12 (PC=18): bra ERR
+        x"888124", -- 13 (PC=1A): OK_OV: mov w4, 0x1024
+		  --salt pentru BRA N
+        x"510283", -- 14 (PC=1C): sub w2, w3, w5
+        x"30000C", -- 15 (PC=1E): bra OV, ERR
+        x"330001", -- 16 (PC=20): bra N, OK_N
+        x"37000A", -- 17 (PC=22): bra ERR
+        x"888123", -- 18 (PC=24): OK_N: mov w3, 0x1024
+		  --salt pentru BRA Z
+        x"610303", -- 19 (PC=26): and w2, w3, w6
+        x"320001", -- 20 (PC=28): bra Z, OK_Z
+        x"370006", -- 21 (PC=2A): bra ERR
+        x"888126", -- 22 (PC=2C): OK_Z: mov w6, 0x1024
+		  --salt pt BRA C
+        x"518382", -- 23 (PC=2E): sub w3, w2, w7
+        x"310001", -- 24 (PC=30): bra C, OK_C
+        x"370002", -- 25 (PC=32): bra ERR
+        x"888121", -- 26 (PC=34): OK_C: mov w1, 0x1024
+        x"37FFE4", -- 27 (PC=36): bra LOOP
+		  --ERR , in caz ca se face un salt neconform 
+        x"EB8400", -- 28 (PC=38): ERR: setm w8
+        x"888128", -- 29 (PC=3A): mov w8, 0x1024
+        x"37FFFD", -- 30 (PC=3C): bra ERR
+        x"000000"  -- 31 (PC=3E)
     );
+
+
 
 
 

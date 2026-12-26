@@ -1,0 +1,49 @@
+.include "p24FJ128GA010.inc"
+.global __reset
+.text
+
+__reset:
+LOOP:
+    mov 0x1020, w1 ; INW0 = 0x8000
+    mov 0x1022, w2 ; INW1 = 0x0005
+
+    ;RAM (0x1000 si 0x1002)
+    mov w1, 0x1000  ; RAM[0] = 0x8000
+    mov w2, 0x1002  ; RAM[1] = 0x0005
+    mov 0x1000, w7  ; w7 = 0x8000 (recitire RAM[0])
+    mov 0x1002, w8  ; w8 = 0x0005 (recitire RAM[1])
+
+    ;SETM (nu modifica niciun flag)
+    add w1, w1, w3  ; w3 = 0x0000 -> OV=1, C=1, N=0, Z=1
+    setm w4   ; w4 = 0xFFFF -> flagurile raman OV=1, C=1, N=0, Z=1
+
+    ;RLC (rotire la stanga prin C; OV ramane 1)
+    rlc w1, w5 ; w5 = 0x0001 (intra C=1, iese bit15=1) -> OV=1, C=1, N=0, Z=0
+    rlc w5, w5 ; w5 = 0x0003 (intra C=1, iese bit15=0) -> OV=1, C=0, N=0, Z=0
+    rlc w1, w6 ; w6 = 0x0000 (intra C=0, iese bit15=1) -> OV=1, C=1, N=0, Z=1
+    rlc w4, w4 ; w4 = 0xFFFF (intra C=1, iese bit15=1) -> OV=1, C=1, N=1, Z=0
+
+    ;SUBB (sticky Z: Z=0 ramane 0 chiar daca rez e 0)
+    subb w2, #5, w9 ;5 - 5 - 0 = 0x0000 -> OV=0, C=1, N=0, Z=0
+
+    ;BTSTS.Z (modifica doar Z)
+    btsts.z w2, #3 ; bit 3 era 0 -> w2=0x000D, Z=1 (OV=0, C=1, N=0)
+    btsts.z w2, #3 ; bit 3 era 1 -> w2=0x000D, Z=0 (OV=0, C=1, N=0)
+    btsts.z w2, #15 ; bit 15 era 0 -> w2=0x800D, Z=1
+
+    ;SUBB (Z=1 ramane 1, imprumut C=0, apoi ~C=1 si OV=1)
+    subb w8, #5, w10 ; 5 - 5 - 0 = 0x0000 -> OV=0, C=1, N=0, Z=1
+    subb w5, #4, w11 ; 3 - 4 - 0 = 0xFFFF -> OV=0, C=0, N=1, Z=0 (imprumut)
+    subb w8, #4, w12 ; 5 - 4 - 1 = 0x0000 -> OV=0, C=1, N=0, Z=0 (sticky)
+    subb w1, #1, w13 ; 0x8000 - 1 - 0 = 0x7FFF -> OV=1, C=1, N=0, Z=0
+
+    ;OUTW0 (0x1024)
+    mov w7, 0x1024  ; 0x8000 (RAM[0])
+    mov w8, 0x1024  ; 0x0005 (RAM[1])
+    mov w4, 0x1024  ; 0xFFFF (SETM + RLC)
+    mov w2, 0x1024  ; 0x800D (BTSTS.Z)
+    mov w11, 0x1024 ; 0xFFFF (SUBB cu imprumut)
+    mov w12, 0x1024 ; 0x0000 (SUBB cu ~C = 1)
+    bra LOOP
+
+.end

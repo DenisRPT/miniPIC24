@@ -4,7 +4,7 @@ K3
 cModel Technology
 Z0 dC:\Users\Virtual\Desktop\pic24\PIC24
 Ealu
-Z1 w1796763144
+Z1 w1797497014
 Z2 DPx4 ieee 18 std_logic_unsigned 0 22 hEMVMlaNCR^<OOoVNV;m90
 Z3 DPx4 ieee 15 std_logic_arith 0 22 GJbAT?7@hRQU9IQ702DT]2
 Z4 DPx4 ieee 14 std_logic_1164 0 22 GH1=`jDDBJ=`LM;:Ak`kf2
@@ -190,7 +190,7 @@ R8
 R9
 !s100 X6@^3SAKkIDJK8K1;nZKA0
 Epc_update
-Z28 w1796934517
+Z28 w1798307246
 R2
 R3
 R4
@@ -211,7 +211,7 @@ R4
 DEx4 work 9 pc_update 0 22 6ekT0oj[O7@KFUfzmkh=M0
 l48
 L43
-VI_98=R]>WJFYm>`e2g4E[0
+Vj[5K5CddSR1j0^?D5A?3f3
 R7
 31
 R10
@@ -219,45 +219,73 @@ R11
 R12
 R8
 R9
-!s100 FG46RWN`hlHMmH1[6_@M03
+!s100 YVPMC[iJabOBjhQl81a?01
 Epic24
-Z31 w1797017120
-Z32 DPx6 unisim 11 vcomponents 0 22 6Bno5d?=9BlFAj[lAHJHA1
-Z33 DPx4 ieee 11 numeric_std 0 22 =NSdli^?T5OD8;4F<blj<3
+Z31 w1798308046
+Z32 DPx3 std 6 textio 0 22 m2KQDRRhmF833<<DjYdL70
+Z33 DPx9 vital2000 16 vital_primitives 0 22 P<o@__YgakiANKimF[boN3
+Z34 DPx7 simprim 8 vpackage 0 22 62<92?H`[OPC[b77DL^6:0
+Z35 DPx9 vital2000 12 vital_timing 0 22 S^n>oJ2GS[H5aTKMo9OkE0
+Z36 DPx7 simprim 11 vcomponents 0 22 NYkjb^:l?oWklmcJQ6=181
 R4
-Z34 8PIC24.vhf
-Z35 FPIC24.vhf
+Z37 8netgen/par/PIC24_timesim.vhd
+Z38 Fnetgen/par/PIC24_timesim.vhd
 l0
-L28
-VDAbeFD68BoliJg>Mb9<B90
+L41
+VF9l[z1^Bc;>fQm:2>IHQg3
 R7
 31
 R8
 R9
-!s100 9PVbUdQRa4?9IbkJ8MRdW0
-Abehavioral
+!s100 ZBNXZR6H[FF4oXWQ>JdeZ2
+Astructure
 R32
 R33
+R34
+R35
+R36
+R4
+DEx4 work 5 pic24 0 22 F9l[z1^Bc;>fQm:2>IHQg3
+l1583
+L52
+VJSXWDU`En590YW99fH_4S0
+R7
+31
+Z39 Mx6 4 ieee 14 std_logic_1164
+Mx5 7 simprim 11 vcomponents
+Mx4 9 vital2000 12 vital_timing
+Mx3 7 simprim 8 vpackage
+Mx2 9 vital2000 16 vital_primitives
+Z40 Mx1 3 std 6 textio
+R8
+R9
+!s100 aWNoB>oj?m25gXJ2IU4TJ0
+Abehavioral
+Z41 DPx6 unisim 11 vcomponents 0 22 6Bno5d?=9BlFAj[lAHJHA1
+Z42 DPx4 ieee 11 numeric_std 0 22 =NSdli^?T5OD8;4F<blj<3
 R4
 DEx4 work 5 pic24 0 22 DAbeFD68BoliJg>Mb9<B90
 l154
 L37
 V9Wz84ke`n]2n4E^i_=cG[3
-!s100 dYMn;<nkDWef5lnLo`;`M1
 R7
 31
 R10
 Mx2 4 ieee 11 numeric_std
-Z36 Mx1 6 unisim 11 vcomponents
+Z43 Mx1 6 unisim 11 vcomponents
 R8
 R9
+FPIC24.vhf
+w1797017120
+8PIC24.vhf
+!s100 dYMn;<nkDWef5lnLo`;`M1
 Eprogcnt
-Z37 w1796555293
+Z44 w1796555293
 R2
 R3
 R4
-Z38 8ProgCnt.vhd
-Z39 FProgCnt.vhd
+Z45 8ProgCnt.vhd
+Z46 FProgCnt.vhd
 l0
 L30
 V<mc`YAhTNT9?5Ub6?^PJG0
@@ -283,12 +311,12 @@ R8
 R9
 !s100 MLfD^I@;oPk5kXW27;DCb1
 Erom32x24
-Z40 w1797025080
+Z47 w1798306497
 R2
 R3
 R4
-Z41 8ROM32x24.vhd
-Z42 FROM32x24.vhd
+Z48 8ROM32x24.vhd
+Z49 FROM32x24.vhd
 l0
 L30
 VBd:F0YEec4TL^UzXGW_QD3
@@ -302,9 +330,9 @@ R2
 R3
 R4
 DEx4 work 8 rom32x24 0 22 Bd:F0YEec4TL^UzXGW_QD3
-l75
+l83
 L35
-V21AhGmPYch;0C4eG1_h0f2
+V3B<izZj:[AcLHMQALF:2^1
 R7
 31
 R10
@@ -312,18 +340,18 @@ R11
 R12
 R8
 R9
-!s100 1A0bV26De05@KzNL8z?S11
+!s100 =zVmzj<Tn[^zbCMF>^See3
 Etb_etapa1
-Z43 w1796560913
+Z50 w1796560913
 R2
 R3
-Z44 DPx3 std 6 textio 0 22 m2KQDRRhmF833<<DjYdL70
-Z45 DPx4 ieee 16 std_logic_textio 0 22 8YS?iX`WD1REQG`ZRYQGB2
-R33
-R4
 R32
-Z46 8tb_etapa1.vhw
-Z47 Ftb_etapa1.vhw
+Z51 DPx4 ieee 16 std_logic_textio 0 22 8YS?iX`WD1REQG`ZRYQGB2
+R42
+R4
+R41
+Z52 8tb_etapa1.vhw
+Z53 Ftb_etapa1.vhw
 l0
 L30
 VeP<UdeH<ie0[c_EJ2A@8Q2
@@ -335,38 +363,124 @@ R9
 Atestbench_arch
 R2
 R3
-R44
-R45
-R33
-R4
 R32
+R51
+R42
+R4
+R41
 DEx4 work 9 tb_etapa1 0 22 eP<UdeH<ie0[c_EJ2A@8Q2
 l52
 L33
 V>gA9@2h[17CN3HT@`@]QM1
 R7
 31
-Z48 Mx7 6 unisim 11 vcomponents
-Z49 Mx6 4 ieee 14 std_logic_1164
-Z50 Mx5 4 ieee 11 numeric_std
-Z51 Mx4 4 ieee 16 std_logic_textio
-Z52 Mx3 3 std 6 textio
+Z54 Mx7 6 unisim 11 vcomponents
+R39
+Z55 Mx5 4 ieee 11 numeric_std
+Z56 Mx4 4 ieee 16 std_logic_textio
+Z57 Mx3 3 std 6 textio
 R11
 R12
 R8
 R9
 !s100 Y_fSefBjA9AnX650YB5Jh2
-Etb_secva
-Z53 w1797017279
+Etb_secv_bra
+Z58 w1798306601
 R2
 R3
-R44
-R45
-R33
-R4
 R32
-Z54 8tb_secvA.vhw
-Z55 Ftb_secvA.vhw
+R51
+R42
+R4
+R41
+Z59 8tb_secv_bra.vhw
+Z60 Ftb_secv_bra.vhw
+l0
+L30
+VW@[[iIlU?`VIA48DYLN4I2
+!s100 ZNZ]CbVZjmdDZ2j?]ZA`Y2
+R7
+31
+R8
+R9
+Atestbench_arch
+R2
+R3
+R32
+R51
+R42
+R4
+R41
+Z61 DEx4 work 11 tb_secv_bra 0 22 W@[[iIlU?`VIA48DYLN4I2
+l58
+L33
+Z62 V2i_haMN0dWU1J8>VEXNSo2
+Z63 !s100 l[@Qm^g;bcii0B8@XR:DA2
+R7
+31
+R54
+R39
+R55
+R56
+R57
+R11
+R12
+R8
+R9
+Etb_secv_spec
+Z64 w1798300878
+R2
+R3
+R32
+R51
+R42
+R4
+R41
+Z65 8tb_secv_spec.vhw
+Z66 Ftb_secv_spec.vhw
+l0
+L30
+VFb]gBRjLCcQhTno3Bo:@k1
+R7
+31
+R8
+R9
+!s100 fadoKoO?m]ZohOKAZjj`I3
+Atestbench_arch
+R2
+R3
+R32
+R51
+R42
+R4
+R41
+DEx4 work 12 tb_secv_spec 0 22 Fb]gBRjLCcQhTno3Bo:@k1
+l58
+L33
+VLdEdR[3QbM<IF0AkL10JR3
+R7
+31
+R54
+R39
+R55
+R56
+R57
+R11
+R12
+R8
+R9
+!s100 jFhOJKNWc7V1[YSbcCLnC1
+Etb_secva
+Z67 w1797017279
+R2
+R3
+R32
+R51
+R42
+R4
+R41
+Z68 8tb_secvA.vhw
+Z69 Ftb_secvA.vhw
 l0
 L30
 VP:2T^z6[D@zo?5=[@R8]@1
@@ -378,38 +492,38 @@ R9
 Atestbench_arch
 R2
 R3
-R44
-R45
-R33
-R4
 R32
+R51
+R42
+R4
+R41
 DEx4 work 8 tb_secva 0 22 P:2T^z6[D@zo?5=[@R8]@1
 l58
 L33
 VIR383D9RMDz2bn9Ol?8KV0
 R7
 31
-R48
-R49
-R50
-R51
-R52
+R54
+R39
+R55
+R56
+R57
 R11
 R12
 R8
 R9
 !s100 RK`k8D5O:aQQ1]1cIBFk>0
 Etb_secvc
-Z56 w1797024131
+Z70 w1797024131
 R2
 R3
-R44
-R45
-R33
-R4
 R32
-Z57 8tb_secvC.vhw
-Z58 Ftb_secvC.vhw
+R51
+R42
+R4
+R41
+Z71 8tb_secvC.vhw
+Z72 Ftb_secvC.vhw
 l0
 L30
 VHJCfGai;R[Nme7J67`AgY1
@@ -421,38 +535,38 @@ R9
 Atestbench_arch
 R2
 R3
-R44
-R45
-R33
-R4
 R32
+R51
+R42
+R4
+R41
 DEx4 work 8 tb_secvc 0 22 HJCfGai;R[Nme7J67`AgY1
 l58
 L33
 V=O2X_7C:A160EXiBeN60c1
 R7
 31
-R48
-R49
-R50
-R51
-R52
+R54
+R39
+R55
+R56
+R57
 R11
 R12
 R8
 R9
 !s100 Go9fagKBb[A001;ITmd5Q3
 Etb_secvn
-Z59 w1797022235
+Z73 w1797022235
 R2
 R3
-R44
-R45
-R33
-R4
 R32
-Z60 8tb_secvN.vhw
-Z61 Ftb_secvN.vhw
+R51
+R42
+R4
+R41
+Z74 8tb_secvN.vhw
+Z75 Ftb_secvN.vhw
 l0
 L30
 Vjc3i>dYI`N^OO5URHooYi3
@@ -464,81 +578,81 @@ R9
 Atestbench_arch
 R2
 R3
-R44
-R45
-R33
-R4
 R32
+R51
+R42
+R4
+R41
 DEx4 work 8 tb_secvn 0 22 jc3i>dYI`N^OO5URHooYi3
 l58
 L33
 VmzFT`hRg^TAZD@048d`Gm2
 R7
 31
-R48
-R49
-R50
-R51
-R52
+R54
+R39
+R55
+R56
+R57
 R11
 R12
 R8
 R9
 !s100 d;VdK[In21nkIEiLP7R<m0
 Etb_secvov
-Z62 w1797025173
+Z76 w1797025173
 R2
 R3
-R44
-R45
-R33
-R4
 R32
-Z63 8tb_secvOV.vhw
-Z64 Ftb_secvOV.vhw
+R51
+R42
+R4
+R41
+Z77 8tb_secvOV.vhw
+Z78 Ftb_secvOV.vhw
 l0
 L30
 V^Cm68fkN;9RYaD=jE@DL62
-!s100 eW>n]0jmZmjmV1ooa:LiG1
 R7
 31
 R8
 R9
+!s100 eW>n]0jmZmjmV1ooa:LiG1
 Atestbench_arch
 R2
 R3
-R44
-R45
-R33
-R4
 R32
+R51
+R42
+R4
+R41
 DEx4 work 9 tb_secvov 0 22 ^Cm68fkN;9RYaD=jE@DL62
 l58
 L33
 V^22;J0H>]Y86ZKbU;Q28Q0
-!s100 `k051R^m@_hoX4GkEkHNL3
 R7
 31
-R48
-R49
-R50
-R51
-R52
+R54
+R39
+R55
+R56
+R57
 R11
 R12
 R8
 R9
+!s100 `k051R^m@_hoX4GkEkHNL3
 Etb_secvz
-Z65 w1797020277
+Z79 w1797020277
 R2
 R3
-R44
-R45
-R33
-R4
 R32
-Z66 8tb_secvZ.vhw
-Z67 Ftb_secvZ.vhw
+R51
+R42
+R4
+R41
+Z80 8tb_secvZ.vhw
+Z81 Ftb_secvZ.vhw
 l0
 L30
 V@:[jm9TQ?YH^1I_Dm]nl>3
@@ -550,22 +664,22 @@ R9
 Atestbench_arch
 R2
 R3
-R44
-R45
-R33
-R4
 R32
+R51
+R42
+R4
+R41
 DEx4 work 8 tb_secvz 0 22 @:[jm9TQ?YH^1I_Dm]nl>3
 l58
 L33
 Vg8GeSJbK@;`L`o96gnV^C2
 R7
 31
-R48
-R49
-R50
-R51
-R52
+R54
+R39
+R55
+R56
+R57
 R11
 R12
 R8
